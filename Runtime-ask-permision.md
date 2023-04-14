@@ -92,6 +92,7 @@ public class RuntimeAskPermission extends AppCompatActivity {
         if (requestCode == REQUEST_LOCATION_CODE){
             if (grantResults.length>0 && grantResults[0] == PackageManager.PERMISSION_GRANTED){
                 //permission granted
+                //TODO
                 textView.setText("Permission granted");
             } else {    //permission not granted
                 if (!ActivityCompat.shouldShowRequestPermissionRationale(RuntimeAskPermission.this,Manifest.permission.ACCESS_FINE_LOCATION)){
