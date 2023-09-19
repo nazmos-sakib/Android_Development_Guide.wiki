@@ -24,7 +24,17 @@
 
 </set>
 ```
+
 ## Step 2:
+-add this in theme.xml"
+```
+<style name="DialogAnimation">
+  <item name="android:windowEnterAnimation">@anim/slide_in_bottom</item>
+  <item name="android:windowExitAnimation">@anim/slide_out_bottom</item>
+</style>
+```
+
+## Step 3:
 -create "bottom_sheet_layout.xml"
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -48,7 +58,7 @@
         android:layout_gravity="center|center"/>
 </LinearLayout>
 ```
-## Step 3:
+## Step 4:
 
 ```
     public void showBookmarkBottomSheet() {
