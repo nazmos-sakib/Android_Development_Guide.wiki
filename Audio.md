@@ -98,3 +98,51 @@ public void run(){
   scrub.setProgress(player.getCurrentPosition()); //set seekBar to current audio played position
 }, 0, 300}) //no delay and run in every 300 milisecond
 ```
+
+### SoundPool
+
+```
+.
+.
+.
+//play sound-------------------------------
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP ){
+            AudioAttributes audioAttributes = new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION )
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build();
+            soundPool = new  SoundPool.Builder()
+                    .setMaxStreams(6)
+                    .setAudioAttributes(audioAttributes)
+                    .build();
+        } else {
+            soundPool = new SoundPool(6, AudioManager.STREAM_MUSIC,0);  //stream_music means if headPhone is connected play in headPhone
+        }
+
+        sound1 = soundPool.load(this, R.raw.water_pouring_a,1);
+        soundPool.play( 
+                sound1, 1, 1, 0, 0, 1); 
+            soundPool.autoPause(); 
+.
+.
+.
+
+```
+
+### MediaPlayer - Play sound From online URL
+
+```
+        MediaPlayer mediaPlayer = new MediaPlayer();
+        mediaPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+
+        try {
+            mediaPlayer.setDataSource(src);
+            // below line is use to prepare
+            // and start our media player.
+            mediaPlayer.prepare();
+            mediaPlayer.start();
+       } catch (IOException e) {
+            e.printStackTrace();
+       }
+    
+```
