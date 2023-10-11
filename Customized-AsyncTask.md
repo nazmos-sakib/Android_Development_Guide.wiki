@@ -58,3 +58,22 @@ public class CustomAsyncTask extends AsyncTask<Void, Void, String> {
     }
 }
 ```
+
+* get something in return from doInBackground()
+
+
+```
+public class CustomAsyncTask extends AsyncTask<String, Void, String> {
+.
+.
+    protected String doInBackground(String... strings) {
+    .
+    .
+     return string[0]
+    }
+
+}
+```
+```
+String result = new CustomAsyncTask().execute("arg1","arg2").get();
+```
