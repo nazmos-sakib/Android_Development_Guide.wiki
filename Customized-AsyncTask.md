@@ -1,4 +1,5 @@
-* _**calling AsyncTask**_
+### Example 1
+* _**Calling AsyncTask**_
 
 ```
             new CustomAsyncTask(
@@ -12,7 +13,7 @@
                     }).execute();
 ```
 
-* _**Extended AsyncTask**_
+* _**Impementation (Extended AsyncTask)**_
 
 ```
 public class CustomAsyncTask extends AsyncTask<Void, Void, String> {
@@ -58,7 +59,7 @@ public class CustomAsyncTask extends AsyncTask<Void, Void, String> {
     }
 }
 ```
-
+### Example 2
 * get something in return from doInBackground()
 
 
