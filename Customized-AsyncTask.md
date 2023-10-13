@@ -16,7 +16,11 @@
 * _**Impementation (Extended AsyncTask)**_
 
 ```
-public class CustomAsyncTask extends AsyncTask<Void, Void, String> {
+//1. Params, the type of the parameters sent to the task upon execution.
+//2. Progress, the type of the progress units return during the background computation.
+//3. Result, the type of the result of the background computation return.
+
+public class CustomAsyncTask extends AsyncTask<Void, Void, String> { //<Params,Progress,Result>
     private static final String TAG = "NetworkTask";
     
     private String param;
