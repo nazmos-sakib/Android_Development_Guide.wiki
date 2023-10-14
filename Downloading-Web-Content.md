@@ -74,3 +74,31 @@ System.out.println(response.toString());
 .
 
 ```
+
+***
+### Image Download
+```
+public class ImageDownloader extends AsyncTask<String, Void, Bitmap> {
+.
+.
+    protected String doInBackground(String... urls) {
+    .
+    .
+    URL url = new URL(urls[0]);
+    HttpURLConnection con = (HttpURLConnection) url.openConnection();
+    con.connect();
+    Bitmap bitmap = BitmapFactory.decodeStream( con.getInputStream());
+    return bitmap;
+    }
+
+}
+
+.
+.
+(){
+  imageView.setImageBitmap(
+    new ImageDownloader().execute("url).get()
+  );
+}
+
+```
