@@ -11,7 +11,12 @@
                         gotoApplicationSettings();
                     }
                 })
-                .setNegativeButton("Cancel",null)
+                .setNegativeButton("Cancel",new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i) {
+                        dismiss();
+                    }
+                })
                 .setCancelable(false)
                 .show();
 ```
