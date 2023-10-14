@@ -2,6 +2,7 @@
 
 ``` 
                 new AlertDialog.Builder(this)
+                .setIcon(R.drawable....)
                 .setMessage("You have permanently denied this permission, go to settings to enable this permission")
                 .setCancelable(false)
                 .setPositiveButton("Go to settings", new DialogInterface.OnClickListener() {
