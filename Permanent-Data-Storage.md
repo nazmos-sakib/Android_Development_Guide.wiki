@@ -52,3 +52,38 @@ try{
 ```
 
 ***
+### SQLite Database
+
+```
+.
+.
+try{
+	//initiate databse
+	SQLiteDatabase myDatabase = this.openOrCreateDatabase("User",MODE_PRIVATE,null);
+	
+	//create table
+	myDatabase.execSQL("CREATE TABLE IF NOT EXISTS users (name VARCHAR, age INT(3), id INTEGER PRIMARY KEY)");
+	
+	//insert
+	myDatabase.execSQL("INSERT INTO users(name,age) VALUES('Nick',28)");
+	.
+	.
+	//view
+	Cursor c = myDatabase.rawQuery("SELECT * FROM users Where age > 18",null);
+        //Cursor c = myDatabase.rawQuery("SELECT * FROM users Where name = "nick" AND age > 18",null);
+        //Cursor c = myDatabase.rawQuery("SELECT * FROM users Where name = "nick" LIKE '%a%' LIMIT 1",null);
+	int idIndex = c.getColumnIndex("id");
+	int nameIndex = c.getColumnIndex("name");
+	int ageIndex = c.getColumnIndex("age");
+	c.moveToFirst();
+	while(c!=null){
+		log('name',c.getString(nameIndex));
+		log('age',c.getInt(ageIndex));
+		c.moveToNext();
+	}
+	.
+	.
+	//delete
+	myDatabase.execSQL("DELETE FROM users WHERE id = 4");
+} catch(){}
+```
