@@ -96,6 +96,11 @@ public class MainActivity extends AppCompatActivity implements RecyclerViewClick
         RecyclerAdapter = new RecyclerAdapter(this);
         recView.setAdapter(recAdapter);
         recView.setLayoutManager(new LinearLayoutManager(this));
+        .
+        .
+        .
+        recAdapter.setAdapterData(new ArrayList<>());
+        recAdapter.notifyDataSetChanged();
     }
     
     //implementation of the RecyclerViewClickListener
