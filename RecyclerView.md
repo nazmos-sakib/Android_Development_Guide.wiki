@@ -27,7 +27,7 @@ public class RecyclerAdapter extends RecyclerView.Adapter<ReclclerAdapter.ViewHo
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.coin_list,parent,false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.rec_view_card,parent,false);
 
         return  new ViewHolder(view);
     }
