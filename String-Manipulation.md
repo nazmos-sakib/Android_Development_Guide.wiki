@@ -4,6 +4,8 @@ String[] splitString = myString.split("x");
 sout(Arrays.toString(splitString));
 ```
 
+***
+
 * startsWith
 ```
 String splitString = str.startsWith(needle, index);
