@@ -82,3 +82,67 @@ public class CustomAsyncTask extends AsyncTask<String, Void, String> {
 ```
 String result = new CustomAsyncTask().execute("arg1","arg2").get();
 ```
+
+# Thread
+
+***
+* Customized thread object
+```
+public class PrimeFinderThread extends Thread{
+    List<Integer> primes;
+    int lower;
+    int range;
+
+    public PrimeFinderThread(int lower, int range) {
+        this.primes = new ArrayList<>();
+        this.lower = lower;
+        this.range = range;
+    }
+
+    public List<Integer> getPrimes() {
+        return primes;
+    }
+
+    public void run(){
+        primes = Primes.findPrimes(this.lower,this.range);
+    }
+}
+```
+
+1. create some object of the PrimeFinderThread
+2. start the Thread
+3. wait until all thread are finished
+4. collect data from each thread
+
+```
+    public static void main(String[] args) {
+           
+            int numberOfThread = 4;
+            //array of thread
+            PrimeFinderThread[] threads = new PrimeFinderThread[numberOfThread];
+            
+            threads[i] = new PrimeFinderThread(lower+i*threadRange,threadRange);
+            //calculating execution time 
+            long start = System.currentTimeMillis();
+            for (int i = 0;i<numberOfThread;i++){
+                threads[i].start();
+            }
+            //join function waits to finish theread execution. then marge with main thread
+            for (int i = 0;i<numberOfThread;i++){
+                try {
+                    threads[i].join();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+            //after execution finish collect result.
+            int sum = 0;
+            for (int i = 0;i<numberOfThread;i++){
+                sum+= threads[i].getPrimes().size();
+            }
+            long end = System.currentTimeMillis();
+            //execution time calcutaion
+            System.out.println("Time needed with threads "+ ((end - start)) + " msec");
+            System.out.println(result);
+    }
+``` 
