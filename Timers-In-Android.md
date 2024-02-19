@@ -22,6 +22,27 @@ public void run(){
 }
 ```
 
+***
+
+###  ScheduledExecutorService
+
+>*  schedule() // run something after a preriod of time
+>*  scheduleAtFixedRate() // run something repeatedly at a certain time interval
+
+```
+        ScheduledExecutorService executor = Executors.newScheduledThreadPool(5);
+
+        executor.schedule(() -> {
+            System.out.println("Task is running after 5 seconds.");
+        }, 5, TimeUnit.SECONDS);
+
+        executor.scheduleAtFixedRate(() -> {
+            System.out.println("Task is running repeatedly every 2 seconds.");
+        }, 0, 2, TimeUnit.SECONDS);
+
+        executor.shutdown(); // to close an execution
+
+```
 
 ***
 ### Timer
@@ -39,6 +60,7 @@ Runnable run = new Runable(){
 }
 handler.post(run);
 ```
+
 * CountDownTimer
 
 for 10s and iterate execution in every second 
@@ -62,4 +84,4 @@ public void run(){
   Log.i("scheduleAtFixRate","task is running")
 }, 0, 300}) //no delay and run in every 300 milisecond
 ```
-find a solution to stop Timer execution
+find a solution to stop Timer execution // call .shutdown() to stop execution
