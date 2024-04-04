@@ -7,13 +7,16 @@ Download Jar file [here](https://jar-download.com/artifacts/net.sourceforge.html
 
 How to add jar in Android studio watch [this](https://www.youtube.com/watch?v=4IG-1CgrkuY)
 
-### OR in `_build.gradle.kts_` add 
+### OR 
+in `_build.gradle.kts_` add 
 ```
 implementation(fileTree(mapOf(
         "dir" to "/Users/....directory.../jar_files/",
         "include" to listOf("*.aar", "*.jar"),
     )))
 ```
+
+## Implementation
 
 ```
         WebClient webClient = new WebClient(BrowserVersion.CHROME);
