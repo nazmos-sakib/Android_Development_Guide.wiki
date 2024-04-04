@@ -1,3 +1,14 @@
+### [JSoup](https://jsoup.org/download)
+
+Dependencies
+```
+implementation("org.jsoup:jsoup:1.17.2")
+```
+
+
+***
+
+
 ### WebClient
 
 with latest kotlin gradel file it is hard to use existence dependencies [ _**`compile 'net.sourceforge.htmlunit:htmlunit:2.22'`**_ ].<br>
