@@ -1,5 +1,20 @@
 ### WebClient
 
+with latest kotlin gradel file it is hard to use existence dependencies [ _**`compile 'net.sourceforge.htmlunit:htmlunit:2.22'`**_ ].<br>
+Better download the dependency jar file and link it to the android studio.
+
+Download Jar file [here](https://jar-download.com/artifacts/net.sourceforge.htmlunit/htmlunit/2.8/source-code/com/gargoylesoftware/htmlunit/WebClient.java)
+
+How to add jar in Android studio watch [this](https://www.youtube.com/watch?v=4IG-1CgrkuY)
+
+### OR in `_build.gradle.kts_` add 
+```
+implementation(fileTree(mapOf(
+        "dir" to "/Users/....directory.../jar_files/",
+        "include" to listOf("*.aar", "*.jar"),
+    )))
+```
+
 ```
         WebClient webClient = new WebClient(BrowserVersion.CHROME);
         webClient.getOptions().setJavaScriptEnabled(false);
