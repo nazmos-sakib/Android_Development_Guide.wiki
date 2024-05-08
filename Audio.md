@@ -129,6 +129,8 @@ public void run(){
 
 ```
 
+***
+
 ### MediaPlayer - Play sound From online URL
 
 ```
@@ -145,4 +147,34 @@ public void run(){
             e.printStackTrace();
        }
     
+```
+
+***
+### MediaPlayer - Play sound From ByteArray
+```
+byte[] mp3SoundByteArray = .......;
+MediaPlayer mediaPlayer = new MediaPlayer();
+
+        try {
+            // create temp file that will hold byte array
+            File tempMp3 = File.createTempFile("word", "mp3", context.getCacheDir());
+            tempMp3.deleteOnExit();
+            FileOutputStream fos = new FileOutputStream(tempMp3);
+            fos.write(mp3SoundByteArray);
+            fos.close();
+
+            // resetting mediaplayer instance to evade problems
+            mediaPlayer.reset();
+
+            FileInputStream fis = new FileInputStream(tempMp3);
+            //ByteArrayMediaDataSource a = new ByteArrayMediaDataSource(mp3SoundByteArray);
+            mediaPlayer.setDataSource(fis.getFD());
+
+            mediaPlayer.prepare();
+            mediaPlayer.start();
+        } catch (IOException ex) {
+            //String s = ex.toString();
+            ex.printStackTrace();
+        }
+
 ```
