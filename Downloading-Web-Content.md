@@ -1,3 +1,39 @@
+### [Volley](https://google.github.io/volley/request.html)
+
+> Volley is an HTTP library that makes networking for Android apps easier and most importantly, faster.<br>
+> It runs on UI thread
+
+Volley dependencies for **_Gradle_**
+```
+dependencies {
+    implementation "com.android.volley:volley:1.2.1"
+    //volley
+    //implementation(libs.volley)
+}
+```
+> 
+```
+        RequestQueue queue = new VolleyNetworkRequest(context);
+        // Request a string response from the provided URL.
+        StringRequest stringRequest = new StringRequest(Request.Method.GET, url,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        // download successful.
+                        
+                    }
+                }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                //error occure
+            }
+        });
+        // Add the request to the RequestQueue.
+        queue.add(stringRequest);
+```
+
+***
+
 ### [JSoup](https://jsoup.org/download)
 
 Dependencies
