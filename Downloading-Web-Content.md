@@ -43,6 +43,23 @@ implementation("org.jsoup:jsoup:1.17.2")
 
 
 ***
+### Apache File download
+> download something in byte <br>
+`
+implementation("commons-io:commons-io:2.16.1")
+`
+> 
+```
+import org.apache.commons.io.FileUtils;
+
+File outputDir = context.getCacheDir();  
+File f = File.createTempFile(word, ".mp3", outputDir); //create a file to save data
+
+FileUtils.copyURLToFile(new URL(url),f);  //download data
+```
+
+***
+
 
 
 ### WebClient
