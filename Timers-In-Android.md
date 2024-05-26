@@ -78,7 +78,7 @@ new CountDownTimer(10000, 1000){ //10s, 1s
 
 * scheduleAtFixRate
 ```
-new Timer().scheduleAtFixRate(new TimerTask(){
+new Timer().scheduleAtFixedRate(new TimerTask(){
 @overrride
 public void run(){
   Log.i("scheduleAtFixRate","task is running")
