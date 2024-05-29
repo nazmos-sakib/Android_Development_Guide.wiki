@@ -17,7 +17,7 @@
     repositories {
       mavenCentral()
       jcenter()
-      maven { url 'https://jitpack.io' }
+      maven { url 'https://jitpack.io' } // for .kts maven { url = uri("https://jitpack.io") }
     }
     ```
 	
