@@ -117,6 +117,11 @@ for (nums in 5..15) {
   println(nums)
 }
 ```
+* _**`until`**_ keyword
+> insted of .. until can be used
+```
+for (i in 0 until list.size-1){}
+```
 
 ### Function
 > A function with two _Int_ parameter, and _Int_ _**return**_ type:
@@ -127,6 +132,35 @@ fun myFunction(x: Int, y: Int): Int {
 ```
 * Shorter Syntax
 `fun myFunction(x: Int, y: Int) = x + y`
+
+* vararg
+```
+fun aFunction(vararg number: Int): Int{
+   return num[0]
+}
+fun main(){
+  val max = aFunction(listOf(1,2,3,4))
+}
+```
+* function `Default` parameter value
+```
+fun aFun(s1: String, s2:String="Default value"){}
+aFun(s2="new value",s1="first parameter in second place")
+```
+
+### EXTENSION FUNCTIONS
+> adding extra function to the build in data type.
+
+```
+fun main(){
+   val in:Int = 10
+   in.isOdd()
+}
+
+fun isOdd():Boolean{return this%2!=0}
+
+```
+> isOdd() is not a built in function for `Int` data type. it does not need a parameter. `this` keyword is used to access the number
 
 # OOP
 * Create a Class
@@ -150,10 +184,56 @@ println(c1.brand)   // Outputs Ford
 ```
 
 ### Inheritance
+> `open` keyword is important for declaring that this class will be inherited
 ```
-class MyChildClass: MyParentClass() {
+open class MyParentClass(
+  val c:Int
+){}
+
+
+class MyChildClass(
+  val a:Double
+  val b:String
+): MyParentClass( val c: Int) {
+private val pi = 3.1416
+  init{
+  //any thing that is here will be executed after constructor
+}
+
   fun myFunction() {
-    println(x) // x is now inherited from the superclass
+    println(c) // x is now inherited from the superclass
   }
 }
 ```
+
+### ABSTRACT CLASSES
+> it is not possible to make a instance of a abstract class
+* abstract class
+```
+abstract AbsClass(
+  val name:String
+){
+  init{}
+  abstract fun aDemoFun():Int
+  private fun aPrivateFunction():String{
+  //some calculation
+  return name
+}
+}
+```
+* inheritance class
+```
+class ChildClass():AbsClass("the name is john chena"){
+
+@override
+fun aDemoFun():Int{
+return 3
+}
+
+}
+```
+
+
+
+
+# single tone
