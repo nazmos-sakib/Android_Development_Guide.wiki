@@ -330,4 +330,39 @@ fun main() {
 ```
 
 
+# EXCEPTIONS
+```
+        val x = try {
+                    readln()?.toInt()
+                } catch (e: Exception){
+                    0
+                } 
+                finally {
+                    //
+                }
+```
+
+# LAMBDA
+* passing function as a parameter
+```
+var list = (1 until 20).toList()
+list = list.filter { it%2==0 }.sortedBy { it }  //lambda function
+println(list)
+```
+* custom filter example
+```
+fun List<Int>.customFilter(customFunction:(Int)->(Boolean)):List<Int>{
+        val cList = mutableListOf<Int>()
+        for (i in this){
+            if(customFunction(i)){
+                cList.add(i)
+            }
+        }
+        return cList
+    }
+
+list = list.customFilter { it>10 }
+```
+
+# GENERICS
 
