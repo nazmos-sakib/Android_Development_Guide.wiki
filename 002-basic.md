@@ -84,6 +84,8 @@ for (x in cars) {
 ```
 val list = listof(1,2,3)
 list[0] = 6 **//error**
+//in function
+fun aFunction(list:List<Int>){}
 ```
 * mutable list
 > with mutable list it is possible to change the value after assign.\n
