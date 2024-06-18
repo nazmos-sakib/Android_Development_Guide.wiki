@@ -79,6 +79,32 @@ for (x in cars) {
 }
 ```
 
+### listOf()
+> while value inside of array can be change(a[0]=2), in list it is not possible to change.
+```
+val list = listof(1,2,3)
+list[0] = 6 **//error**
+```
+* mutable list
+> with mutable list it is possible to change the value after assign.\n
+> it is also possible to `_add_` new value
+```
+val list = mutableListOf(1,2,3)
+list[0] = 7
+list.add(10)
+list.remove(3)
+list.removeAt(0) //remove value at position 0
+```
+* best practice
+```
+val list = mutableListOf<Int>()
+for(i in 1..10){
+  val x = readLine()?.toInt()
+  if(x!=null){
+  list.add(x)}
+}
+```
+
 ### Ranges
 > With the [`for` loop](https://www.w3schools.com/KOTLIN/kotlin_for_loop.php), you can also create ranges of values with "..":
 ```
