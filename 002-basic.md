@@ -210,7 +210,7 @@ private val pi = 3.1416
 > it is not possible to make a instance of a abstract class
 * abstract class
 ```
-abstract AbsClass(
+abstract class AbsClass(
   val name:String
 ){
   init{}
@@ -232,8 +232,102 @@ return 3
 
 }
 ```
+## overloading 
+### constructor overloading
+* 
+```
+class ChildClass {
+    constructor()
+    constructor(a:Int,b:Int):this()
+    constructor(a:Double,b:Double):this()
+    init {
+
+    }
+}
+```
+```
+class ChildClass(
+    val a: String,
+    val b:String
+) {
+    constructor():this("","")
+    constructor(a:Int,b:Int):this(a.toString(),b.toString())
+    constructor(a:Double,b:Double):this()
+    init {
+
+    }
+}
+```
+
+## Objects
+* usage `object` keyword
+> does not needed to instantiate
+```
+object NewObject {
+    val a:Boolean = true
+}
+
+NewObject.a //work like a static variable of a class.
+```
+
+## COMPANION OBJECTS
+* in `OBJECT` class all variable and function are similar to static. but in `Companion object` some part can be like static/singleton
+```
+class MyClass(){
+companion object{
+        fun asd():MyClass{return MyClass()}
+    }
+}
+val myClass = MyClass.asd()
+```
+
+# [singleton](https://www.baeldung.com/kotlin/singleton-classes)
+```
+class Singleton private constructor() {
+    companion object {
+
+        @Volatile
+        private var instance: Singleton? = null
+
+        fun getInstance() =
+            instance ?: synchronized(this) {
+                instance ?: Singleton().also { instance = it }
+            }
+    }
+
+    fun doSomething() = "Doing something"
+}
+
+
+val instance = Singleton.getInstance()
+```
+
+## ANONYMOUS CLASSES
+* as `abstract` class can not be instantiate, `anonymous` class is a way to use abstract class with out instantiate in a object
+* abstract class
+```
+abstract class AbstractClass {
+    constructor()
+    abstract fun aFunction():Int
+}
+```
+* anonymous class
+```
+fun main() {
+        val abs = object : AbstractClass(){
+            init {
+                println("a anonymous class")
+            }
+            override fun aFunction(): Int {
+                return 1
+            } 
+            fun aNewFun(){//it is possible to have new function that is not defined in the abstract class
+             }
+
+        }
+
+    }
+```
 
 
 
-
-# single tone
