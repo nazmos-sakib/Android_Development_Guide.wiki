@@ -1,0 +1,131 @@
+* variable decliaration
+> _`val`_ keyword, the value cannot be changed/reassigned.
+
+>  variables in Kotlin do not need to be declared with a specified type (like "String" for text or "Int" for numbers,) _**`if`**_ the variable is assigned when declaring. 
+```
+var name = "John"      // String (text)
+val birthyear = 1975   // Int (number)
+```
+> with data type
+```
+val myNum: Int = 5                // Int
+val myDoubleNum: Double = 5.99    // Double
+val myLetter: Char = 'D'          // Char
+val myBoolean: Boolean = true     // Boolean
+val myText: String = "Hello"      // String
+```
+> mutable variable
+```
+var btn_go: Button ?= null
+var ev_name: EditText ?= null;
+```
+
+* String Templates/Interpolation
+```
+var firstName = "John"
+var lastName = "Doe"
+println("My name is $firstName $lastName")
+```
+
+* If..Else Expressions
+```
+val time = 20
+val greeting = if (time < 18) {
+  "Good day."
+} else {
+  "Good evening."
+}
+println(greeting)
+```
+> When using `if` as an expression, you must also include `else` (required).
+ommit the curly braces {} when `if` has only one statement:
+
+* When 
+Instead of writing many if..else expressions, you can use the when expression, which is much easier to read.
+```
+val day = 4
+
+val result = when (day) {
+  1 -> "Monday"
+  2 -> "Tuesday"
+  3 -> "Wednesday"
+  4 -> "Thursday"
+  else -> "Invalid day."
+}
+println(result)
+
+// Outputs "Thursday" (day 4)
+```
+
+###  Arrays
+* Array declaration and access the element 
+```
+val cars = arrayOf("Volvo", "BMW", "Ford", "Mazda")
+cars[0] = "Opel"
+println(cars.size)
+```
+* Check _if_ an Element Exists
+```
+if ("Volvo" in cars) {
+  println("It exists!")
+} else {
+  println("It does not exist.")
+}
+```
+* Loop
+```
+for (x in cars) {
+  println(x)
+}
+```
+
+### Ranges
+> With the [`for` loop](https://www.w3schools.com/KOTLIN/kotlin_for_loop.php), you can also create ranges of values with "..":
+```
+for (chars in 'a'..'x') {
+  println(chars)
+}
+for (nums in 5..15) {
+  println(nums)
+}
+```
+
+### Function
+> A function with two _Int_ parameter, and _Int_ _**return**_ type:
+```
+fun myFunction(x: Int, y: Int): Int {
+  return (x + y)
+}
+```
+* Shorter Syntax
+`fun myFunction(x: Int, y: Int) = x + y`
+
+# OOP
+* Create a Class
+```
+class Car(var brand: String, var model: String, var year: Int) {
+  // Class function
+  fun drive() {
+    println("Wrooom!")
+  }
+}
+```
+* Create an Object
+```
+val c1 = Car("Ford", "Mustang", 1969)
+  
+// Call the function
+c1.drive()
+// Access the properties and add some values to it
+c1.brand = "Ford"
+println(c1.brand)   // Outputs Ford
+```
+
+### Inheritance
+```
+class MyChildClass: MyParentClass() {
+  fun myFunction() {
+    println(x) // x is now inherited from the superclass
+  }
+}
+```
