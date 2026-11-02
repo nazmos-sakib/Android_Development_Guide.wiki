@@ -1,0 +1,122 @@
+* **Add Dependency**
+
+```
+dependencies {
+    .
+    implementation 'androidx.gridlayout:gridlayout:1.0.0'
+    .
+}
+```
+
+* **XML**
+
+```
+ <androidx.gridlayout.widget.GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:columnCount="3"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:rowCount="4">
+
+        <Button
+            android:id="@+id/button1"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button2"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button3"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button4"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button5"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button6"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button7"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button8"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button9"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button10"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button11"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+        <Button
+            android:id="@+id/button12"
+            android:text="Button"
+            app:layout_gravity="fill"
+            app:layout_rowWeight="1"
+            app:layout_columnWeight="1"
+            android:layout_margin="10dp"
+            />
+
+    </androidx.gridlayout.widget.GridLayout>
+```
